@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title> Boleto Run </title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="assets/imagens/favicon2.png" type="image/x-icon">
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<button id="pauseBtn" onclick="togglePause()">☰ MENU</button>
+<div id="screens">
+  <div class="screen active" id="startScreen">
+    <div class="menu-card">
+      <h1> <span>BOLETO</span> RUN </h1>
+      <h2>FUJA DO <span>BOLETO!</span></h2>
+      <p class="subtitle">A DP custa caro. Responda certo e sobreviva no Inatel.</p>
+      
+      <div class="volume-control">
+        <label>Volume Principal: <span id="volStartValue">100%</span></label>
+        <input type="range" id="volumeStart" min="0" max="1" step="0.05" value="1" oninput="changeVolume(this.value)">
+      </div>
+
+      <button class="btn" onclick="startGame()" style="width: 100%;">▶ ENTRAR NA AULA</button>
+      
+      <div class="controls">
+        <span>WASD</span> mover &nbsp;|&nbsp; <span>SHIFT</span> correr<br>
+        <span>CTRL</span> slow motion &nbsp;|&nbsp; <span>ALT</span> eliminar portas
+      </div>
+    </div>
+  </div>
+  
+  <div class="screen" id="gameOverScreen">
+    <div class="menu-card">
+      <h1>DÍVIDA <span>VENCIDA</span></h1>
+      <p class="subtitle">O financeiro te alcançou.</p>
+      <div id="score-display">Score: 0</div>
+      <div id="hi-display">High Score: 0</div>
+      <button class="btn" onclick="startGame()">↺ PEGAR DP (Tentar Novamente)</button>
+    </div>
+  </div>
+
+  <div class="screen" id="winScreen">
+    <div class="menu-card" style="border-color: #00ff88; box-shadow: 0 25px 50px rgba(0,255,136,0.2);">
+      <h1>FORMA<span>TURA!</span></h1>
+      <p class="subtitle" style="color: #00ff88;">Você sobreviveu aos 10 períodos e pegou o CREA!</p>
+      <div id="score-display-win" style="color: #fff;">Score: P10</div>
+      <button class="btn" style="background: linear-gradient(135deg, #00cc66, #00ff88); color: #000;" onclick="startGame()">▶ FAZER PÓS-GRADUAÇÃO</button>
+    </div>
+  </div>
+  <div class="screen" id="pauseScreen">
+    <div class="menu-card">
+      <h1>JOGO <span>PAUSADO</span></h1>
+      <br>
+      <div class="volume-control" style="margin-bottom: 25px;">
+        <label>Volume Principal: <span id="volPauseValue">100%</span></label>
+        <input type="range" id="volumePause" min="0" max="1" step="0.05" value="1" oninput="changeVolume(this.value)">
+      </div>
+
+      <button class="btn" onclick="togglePause()" style="margin-bottom: 15px; width: 100%;">▶ CONTINUAR NA FACULDADE</button>
+      
+      <button class="btn" id="muteBtn" onclick="toggleMute()" style="background: #555; margin-bottom: 15px; width: 100%;">🔊 MUTAR SOM</button>
+      
+      <button class="btn" onclick="confirmMainMenu()" style="background: #333; width: 100%;">🚪 TRANCAR A FACULDADE</button>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
